@@ -1,0 +1,52 @@
+.money-rain {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  contain: strict;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.money-bill {
+  position: absolute;
+  top: -12%;
+  left: var(--left);
+  font-size: var(--size);
+  line-height: 1;
+  opacity: var(--opacity);
+  transform: translate3d(0, 0, 0) rotate(var(--rotation));
+  backface-visibility: hidden;
+  animation: money-fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes money-fall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(var(--rotation));
+  }
+
+  to {
+    transform: translate3d(var(--drift), 112vh, 0)
+      rotate(calc(var(--rotation) + 180deg));
+  }
+}
+
+@media (min-width: 768px) {
+  .money-bill {
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
+  }
+}
+
+@media (max-width: 767px) {
+  .money-bill {
+    animation-timing-function: linear;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .money-rain {
+    display: none;
+  }
+}

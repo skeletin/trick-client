@@ -1,4 +1,6 @@
 .app {
+  position: relative;
+  z-index: 1;
   max-width: 960px;
   margin: 0 auto;
   padding: 1.5rem 1.25rem 2.5rem;
@@ -30,6 +32,11 @@
 
 .hero-photo.flicker {
   animation: neon-border-flicker 9s infinite;
+  border-color: var(--neon);
+  box-shadow:
+    var(--glow),
+    0 0 0 4px rgba(255, 45, 106, 0.15);
+  backface-visibility: hidden;
 }
 
 .hero-photo img {
@@ -55,6 +62,22 @@
   margin-bottom: 1.25rem;
 }
 
+.hero-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hero-kicker {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 5vw, 2rem);
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--secondary);
+}
+
 .hero-title {
   font-size: clamp(3rem, 12vw, 5.5rem);
   line-height: 0.95;
@@ -62,8 +85,18 @@
   text-transform: uppercase;
 }
 
+.hero-kicker.flicker {
+  animation: neon-flicker 5s infinite;
+  backface-visibility: hidden;
+}
+
 .hero-title.flicker {
   animation: neon-flicker 5s infinite;
+  text-shadow:
+    0 0 8px rgba(255, 228, 239, 0.9),
+    0 0 20px rgba(255, 45, 106, 0.8),
+    0 0 40px rgba(255, 0, 110, 0.5);
+  backface-visibility: hidden;
 }
 
 .hero-accent {
@@ -269,17 +302,20 @@
   font-size: 1rem;
   letter-spacing: 0.01em;
   box-shadow: var(--glow);
-  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out, filter 0.2s ease-out;
+  transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+  backface-visibility: hidden;
 }
 
-.btn-primary:hover:not(:disabled) {
-  filter: brightness(1.1);
-  transform: translateY(-1px);
-  box-shadow: 0 0 20px rgba(255, 45, 106, 0.6), 0 0 40px rgba(255, 0, 110, 0.3);
+@media (hover: hover) {
+  .btn-primary:hover:not(:disabled) {
+    transform: translateY(-1px);
+    opacity: 0.95;
+  }
 }
 
 .btn-primary:active:not(:disabled) {
   transform: translateY(1px);
+  opacity: 0.9;
 }
 
 .btn-primary:disabled {
@@ -344,13 +380,14 @@
   background: rgba(255, 45, 106, 0.06);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  transition: border-color 0.2s ease-out, background 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition: border-color 0.2s ease-out, background 0.2s ease-out;
 }
 
-.trick-entry:hover {
-  border-color: var(--neon);
-  background: rgba(255, 45, 106, 0.12);
-  box-shadow: 0 0 16px rgba(255, 45, 106, 0.15);
+@media (hover: hover) {
+  .trick-entry:hover {
+    border-color: var(--neon);
+    background: rgba(255, 45, 106, 0.12);
+  }
 }
 
 .entry-main {
@@ -426,13 +463,18 @@
   color: var(--neon);
   font-weight: 600;
   font-size: 0.85rem;
-  transition: background 0.2s ease-out, color 0.2s ease-out, box-shadow 0.2s ease-out;
+  transition: background 0.2s ease-out, color 0.2s ease-out, opacity 0.2s ease-out;
 }
 
-.retry-btn:hover {
-  background: var(--neon);
-  color: var(--white);
-  box-shadow: var(--glow);
+@media (hover: hover) {
+  .retry-btn:hover {
+    background: var(--neon);
+    color: var(--white);
+  }
+}
+
+.retry-btn:active {
+  opacity: 0.85;
 }
 
 .disclaimer {
@@ -515,7 +557,30 @@
   }
 }
 
+@media (max-width: 767px) {
+  .hero-kicker.flicker,
+  .hero-title.flicker {
+    animation: glow-pulse 4s ease-in-out infinite;
+  }
+
+  .hero-photo.flicker {
+    animation: glow-pulse 4s ease-in-out infinite;
+  }
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.86;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .hero-kicker.flicker,
   .hero-title.flicker {
     opacity: 1;
     animation: none;

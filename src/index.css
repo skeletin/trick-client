@@ -59,7 +59,9 @@ body {
 }
 
 #root {
+  position: relative;
   min-height: 100svh;
+  isolation: isolate;
 }
 
 h1,
@@ -99,7 +101,14 @@ input:focus,
 select:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(255, 45, 106, 0.2), var(--glow);
+  box-shadow: 0 0 0 3px rgba(255, 45, 106, 0.2);
+}
+
+@media (min-width: 768px) {
+  input:focus,
+  select:focus {
+    box-shadow: 0 0 0 3px rgba(255, 45, 106, 0.2), var(--glow);
+  }
 }
 
 input::placeholder {

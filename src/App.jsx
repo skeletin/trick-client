@@ -5,6 +5,7 @@ import {
   CheckCircleIcon,
   AlertIcon,
 } from './components/Icons'
+import { MoneyRain } from './components/MoneyRain'
 import './App.css'
 
 const SPOIL_LEVELS = [
@@ -203,20 +204,25 @@ function App() {
   }
 
   return (
-    <div className="app">
+    <>
+      <MoneyRain />
+      <div className="app">
       <header className="site-header">
         <div className="hero-content">
           <div className="badge">Employment: Pending</div>
-          <h1 className="hero-title flicker">
-            THE TRICK
-            <span className="hero-accent">LIST</span>
-          </h1>
+          <div className="hero-titles">
+            <p className="hero-kicker flicker">The Trick List</p>
+            <h1 className="hero-title flicker">
+              TIME TO
+              <span className="hero-accent">SPOIL</span>
+            </h1>
+          </div>
           <div className="hero-photo flicker">
             <img src="/profile.png" alt="Me with the bag" />
           </div>
           <p className="hero-subtitle">
-            Ladies — put your name down now. The second that direct deposit hits,
-            I&apos;m tricking on whoever&apos;s on this list. Your move.
+            Ladies only — put your name down. First paycheck hits and I&apos;m
+            spending it on one of y&apos;all. Could be you.
           </p>
         </div>
       </header>
@@ -227,8 +233,8 @@ function App() {
             <span className="stat-number">{loading ? '…' : entries.length}</span>
             <span className="stat-label">
               {entries.length === 1
-                ? 'lady waiting to be tricked on'
-                : 'ladies waiting to be tricked on'}
+                ? 'girl in line to get spoiled'
+                : 'girls in line to get spoiled'}
             </span>
           </div>
         </section>
@@ -268,6 +274,7 @@ function App() {
         <p>Built for the gram. Deployed from the couch.</p>
       </footer>
     </div>
+    </>
   )
 }
 
