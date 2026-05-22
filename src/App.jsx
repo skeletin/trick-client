@@ -218,7 +218,7 @@ function App() {
             </h1>
           </div>
           <div className="hero-photo flicker">
-            <img src="/profile.png" alt="Me with the bag" />
+            <img src="/profile.png" alt="Me holding the bag — employment pending" />
           </div>
           <p className="hero-subtitle">
             Ladies only — put your name down. First paycheck hits and I&apos;m
